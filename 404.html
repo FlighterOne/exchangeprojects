@@ -51,16 +51,16 @@
  </script>
  <style>
  :root {
- --bg: #f5f5ee;
+ --bg: #f4f5f6;
  --surface: #ffffff;
- --secondary-bg: #eaede5;
- --text: #20241e;
- --hint: #626662;
- --line: #dce1d7;
- --button: #235b3a;
+ --secondary-bg: #ebedf0;
+ --text: #17191c;
+ --hint: #555e65;
+ --line: #d9dde1;
+ --button: #007475;
  --button-text: #ffffff;
- --link: #235b3a;
- --accent-soft: #e3eedb;
+ --link: #00676a;
+ --accent-soft: #def4f3;
  --destructive: #b4232a;
  --success: #17653a;
  --warning: #8a4c02;
@@ -1518,16 +1518,16 @@ button.btn.btn-compact,
 <style id="exchange-marketplace">
  /* Keep the same component dimensions across themes. */
  :root {
- --dark-bg: #171d19;
- --dark-surface: #202923;
- --dark-secondary: #2a372f;
- --dark-text: #f1f3f5;
- --dark-hint: #a9b0ba;
- --dark-line: #435449;
- --dark-button: #c1e39e;
- --dark-button-text: #172519;
- --dark-link: #c1e39e;
- --dark-accent-soft: #344a39;
+ --dark-bg: #111214;
+ --dark-surface: #1b1d20;
+ --dark-secondary: #272a2e;
+ --dark-text: #f3f5f6;
+ --dark-hint: #adb6bd;
+ --dark-line: #41474d;
+ --dark-button: #55dedb;
+ --dark-button-text: #101b1c;
+ --dark-link: #7ae6e3;
+ --dark-accent-soft: #173638;
  --dark-destructive: #ff9a9e;
  --dark-success: #8bdda7;
  --dark-warning: #ffcc80;
@@ -1628,11 +1628,11 @@ button.btn.btn-compact,
 
  /* Marketplace shell */
  .topbar {
- --bar-bg: #20372a;
- --bar-control: #2d4938;
- --bar-line: #54705d;
- --bar-text: #f7faef;
- --bar-accent: #d8efae;
+ --bar-bg: var(--surface);
+ --bar-control: var(--secondary-bg);
+ --bar-line: var(--line);
+ --bar-text: var(--text);
+ --bar-accent: var(--link);
  background: var(--bar-bg);
  color: var(--bar-text);
  border-color: var(--bar-line);
@@ -1643,7 +1643,7 @@ button.btn.btn-compact,
  border-color: var(--bar-line);
  border-radius: 8px;
  }
- .topbar .user-chip { background: var(--bar-accent); color: #233726; }
+ .topbar .user-chip { background: var(--button); color: var(--button-text); }
  .topbar .icon-btn:hover, .topbar .icon-btn:active { background: var(--bar-control); }
  .topbar-wordmark {
  display: none;
