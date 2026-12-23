@@ -1057,6 +1057,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
     <h2>Sign in</h2>
     <p class="sub">Sign in with Telegram to use Advinced Management on the web. In the Telegram Mini App, access is automatic.</p>
     <div class="login-widget-wrap" id="login-widget-wrap"><span class="hint">Loading…</span></div>
+    <div id="login-status" class="hint" role="status"></div>
     <p class="muted">By continuing you agree to our <a href="https://advinced.site/privacy/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
   </div>
 </div>
@@ -2367,7 +2368,7 @@ async function loadTelegramLoginWidget(){
     s.setAttribute("data-telegram-login", botName);
     s.setAttribute("data-size","large");
     s.setAttribute("data-radius","12");
-    s.setAttribute("data-onauth","onTelegramAuth(user)");
+    s.setAttribute("data-onauth","handleTelegramLogin(user)");
     s.setAttribute("data-request-access","write");
     wrap.appendChild(s);
   }catch(e2){
@@ -2403,18 +2404,12 @@ async function goAfterLogin(){
   }
 }
 
-window.onTelegramAuth=async function(user){
+async function handleTelegramLogin(user){
+  const status=document.getElementById("login-status");
+  if(status)status.textContent="";
   try{
     if(!user||!user.id)return;
-    const res=await apiPost("/api/auth/telegram",{
-      id:user.id,
-      first_name:user.first_name||"",
-      last_name:user.last_name||"",
-      username:user.username||"",
-      photo_url:user.photo_url||"",
-      auth_date:user.auth_date,
-      hash:user.hash
-    },15000);
+    const res=await apiPost("/api/auth/telegram",user,15000);
     if(!res||!res.ok||!res.session_token){
       throw new Error((res&&(res.error||res.message))||"auth_failed");
     }
@@ -2430,6 +2425,7 @@ window.onTelegramAuth=async function(user){
       last_ok:new Date().toISOString()
     });
     USER_ID=Number(res.user_id)||res.user_id;
+    await goAfterLogin();
     if(res.lang)state.lang=res.lang;
     if(res.theme==="dark"||res.theme==="light"||res.theme==="auto")state.theme=res.theme;
     applyTheme(state.theme,false);
@@ -2447,13 +2443,13 @@ window.onTelegramAuth=async function(user){
     try{startEventLoop()}catch(e){}
     const lb=document.getElementById("btn-web-logout");
     if(lb)lb.style.display="";
-    // уйти с экрана логина → deep link или /home
-    await goAfterLogin();
   }catch(e){
-    console.warn("onTelegramAuth",e);
+    console.warn("handleTelegramLogin",e);
+    if(status)status.textContent=state.lang==="ru"
+      ? "Не удалось завершить вход через Telegram. Попробуйте ещё раз."
+      : "Could not complete Telegram sign-in. Please try again.";
   }
-};
-function onTelegramAuth(user){return window.onTelegramAuth(user)}
+}
 
 
 
