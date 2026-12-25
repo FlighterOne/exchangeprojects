@@ -1453,80 +1453,6 @@ button.btn.btn-compact,
 .verify-node-label{font-size:11px;text-align:center;margin-top:8px;color:var(--hint);line-height:1.25;max-width:86px;}
 
 </style>
-
-<style id="xcod-analytics-donut">
-.pa-donut-wrap{position:relative;margin:8px auto;display:flex;align-items:center;justify-content:center}
-.pa-donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
-.pa-cr-label{font-size:11px;font-weight:600;color:var(--hint)}
-.pa-cr-val{font-size:18px;font-weight:700;color:var(--text)}
-.pa-legend{display:flex;flex-direction:column;gap:6px;margin:10px 0 4px}
-.pa-legend-item{display:flex;align-items:center;gap:8px;font-size:13px}
-.pa-swatch{width:12px;height:12px;border-radius:3px;flex-shrink:0}
-.pa-legend-label{flex:1;color:var(--text)}
-.pa-legend-val{font-weight:700;color:var(--text)}
-.pa-meta{margin:10px 0;background:var(--secondary-bg);border-radius:12px;padding:12px 14px}
-.pa-meta-row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0}
-.pa-meta-row span{color:var(--hint)}
-.pa-meta-row b{color:var(--text)}
-</style>
-
-<style id="xcod-period-bar">
-.an-period-bar{display:flex;align-items:center;gap:8px;margin:0 0 12px;position:relative}
-.an-period-bar .an-period-arrow{
-  width:40px;height:40px;border-radius:12px;border:1px solid rgba(128,128,128,0.3);
-  background:var(--secondary-bg);color:var(--text);font-size:18px;font-weight:700;
-  display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
-}
-.an-period-bar .an-period-arrow:active{opacity:.75}
-.an-period-bar .an-period-label{
-  flex:1;min-width:0;height:40px;border-radius:12px;border:1px solid rgba(128,128,128,0.3);
-  background:var(--secondary-bg);color:var(--text);font-size:13px;font-weight:600;
-  display:flex;align-items:center;justify-content:center;padding:0 10px;cursor:pointer;
-  text-align:center;line-height:1.25;
-}
-.an-period-dropdown{
-  position:absolute;left:48px;right:48px;top:46px;z-index:50;
-  background:var(--secondary-bg);border:1px solid rgba(128,128,128,0.3);
-  border-radius:12px;max-height:240px;overflow-y:auto;box-shadow:0 8px 24px rgba(0,0,0,.35);
-}
-.an-period-dropdown button{
-  width:100%;text-align:left;padding:12px 14px;border:none;background:transparent;
-  color:var(--text);font-size:13px;font-weight:600;cursor:pointer;
-  border-bottom:1px solid rgba(128,128,128,0.12);
-}
-.an-period-dropdown button:last-child{border-bottom:none}
-.an-period-dropdown button.active{color:var(--button);background:rgba(46,166,255,0.1)}
-.an-period-dropdown button:active{opacity:.8}
-</style>
-
-
-<style id="xcod-an-extra">
-.pa-section-label{font-size:13px;font-weight:700;margin:4px 0 8px;color:var(--text);opacity:.9}
-.pa-total-line{text-align:center;font-size:14px;font-weight:700;margin:6px 0 4px;color:var(--text)}
-.pa-block{margin-bottom:6px}
-</style>
-
-<style id="xcod-staff-icons">
-.icon-plus-blue{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:8px;flex-shrink:0}
-.icon-plus-blue::before{content:"";width:12px;height:12px;background:var(--button,#2ea6ff);clip-path:polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%)}
-.icon-apps-blue{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px;width:16px;height:16px;margin-right:8px;flex-shrink:0}
-.icon-apps-blue i{display:block;width:6px;height:6px;border-radius:1px;background:var(--button,#2ea6ff)}
-.icon-list{display:inline-flex;flex-direction:column;justify-content:center;gap:3px;width:16px;height:14px;margin-right:8px;flex-shrink:0}
-.icon-list i{display:block;height:2px;border-radius:1px;background:var(--button,#2ea6ff)}
-.icon-list i:nth-child(1){width:100%}
-.icon-list i:nth-child(2){width:80%}
-.icon-list i:nth-child(3){width:60%}
-.staff-bottom-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.staff-bottom-actions .btn{display:inline-flex;align-items:center;justify-content:center}
-.staff-more-btn{
-  width:100%;margin-top:10px;padding:12px 14px;border-radius:12px;
-  border:1px solid rgba(128,128,128,0.25);background:var(--secondary-bg);
-  color:var(--text);font-size:14px;font-weight:600;cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-}
-.staff-more-btn:active{opacity:.8}
-#staff-search-input{width:100%;box-sizing:border-box}
-</style>
 </head>
 <body>
 
@@ -2514,6 +2440,10 @@ button.btn.btn-compact,
  <div class="support-tile-icon">💬</div>
  <div class="support-tile-title" data-i18n="mod_tickets">Модерация обращений</div>
  </button>
+ <button class="support-tile" id="admin-jobs-tile" style="display:none;" onclick="openAdminSection('jobs')">
+ <div class="support-tile-icon">💼</div>
+ <div class="support-tile-title" data-i18n="mod_jobs">Job applications</div>
+ </button>
 
  <button class="support-tile" id="admin-staff-tile" style="display:none;" onclick="openAdminSection('staff')">
  <div class="support-tile-icon">👥</div>
@@ -2596,7 +2526,7 @@ window.onerror = function(msg, src, line) {
 window.addEventListener('unhandledrejection', function(ev) {
  window.__xcodLastErr = 'Promise: ' + (ev.reason && ev.reason.message ? ev.reason.message : ev.reason);
 });
-const API_URL = ("https://exchange-exchange.waw0.amvera.tech" || "").replace(/\/$/, "");
+const API_URL = ("https://exchange-exchange.waw0.amvera.dev" || "").replace(/\/$/, "");
 var SUPPORT_MANAGER_URL = 'https://t.me/mediamanagering';
 var SUPPORT_BOT_URL = 'https://t.me/clossrsuppbot';
 var SUPPORT_BOT_USERNAME = 'clossrsuppbot';
@@ -4935,10 +4865,11 @@ function renderMain() {
  if (compTile) compTile.style.display = (userData.role >= 3) ? '' : 'none';
  var anTile = document.querySelector("button[onclick*=\"openAdminSection('analytics')\"]");
  if (anTile) anTile.style.display = (userData.role >= 3) ? '' : 'none';
- // staff management + applications: moderator+
- if (userData.role >= 4) {
+ if (userData.role >= 5) {
  var st = document.getElementById('admin-staff-tile');
  if (st) st.style.display = 'flex';
+ var jt = document.getElementById('admin-jobs-tile');
+ if (jt) jt.style.display = 'flex';
  }
 }
 
@@ -5251,28 +5182,6 @@ function setRouteHash(hash) {
     if (page === '__create_freelance__') { setRoutePath('create-freelance-listing'); return; }
     var pathKey = PAGE_PATH_MAP[page] || PAGE_PATH_MAP[key] || key;
     if (pathKey) setRoutePath(pathKey);
-  } catch (e) {}
-}
-
-
-function setRoutePathReplace(path) {
-  try {
-    if (!usesPathRouting()) return;
-    if (__pathNavLock || __hashNavLock) return;
-    var p = String(path || '').replace(/^\/+/, '').replace(/\/+$/, '');
-    if (!p) p = 'home';
-    var target = '/' + p;
-    var cur = (location.pathname || '/').replace(/\/+$/, '') || '/';
-    if (cur === target || (cur === '/' && target === '/home')) return;
-    __pathNavLock = true;
-    try {
-      if (history && history.replaceState) {
-        history.replaceState({ spa: true, path: p }, '', target);
-      } else if (history && history.pushState) {
-        history.pushState({ spa: true, path: p }, '', target);
-      }
-    } catch (e1) {}
-    setTimeout(function(){ __pathNavLock = false; }, 30);
   } catch (e) {}
 }
 
@@ -19886,7 +19795,7 @@ function adsStatsHtml(s) {
 
 async function openAdsAnalytics() {
   document.getElementById('admin-section-title').textContent = tBlock('analytics_ads');
-  setAdminSectionBack(function(){ loadAnalyticsMenu(); });
+  setAdminSectionBack(function(){ openAdminSection('analytics'); });
   window._adsAnalyticsTab = 'stats';
   renderAdsAnalytics();
 }
@@ -20962,8 +20871,7 @@ async function sendSupportMessage() {
 }
 
 async function loadAdminSupportThreads() {
- var box = document.getElementById('mod-hub-body') || document.getElementById('admin-content');
- if (!box) return;
+ var box = document.getElementById('admin-content');
  box.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
  try {
  var data = await apiGet('/api/admin/support/threads');
@@ -24283,9 +24191,6 @@ function openAdminSection(section) {
 
  _adminSection = section;
  setAdminSectionBack(function(){ showPage('admin'); });
- try {
-  if (typeof setRoutePathReplace === 'function') setRoutePathReplace('admin/' + encodeURIComponent(section));
- } catch(e){}
  var titles = {
  verification: (typeof tBlock==='function'&&tBlock('mod_verify'))||'Модерация верификации',
  workcenter: tBlock('workcenter'),
@@ -24321,16 +24226,14 @@ function openAdminSection(section) {
  }
  else if (section === 'complaints') {
  if (role < 3) { tg.showAlert(tBlock('need_intern')); showPage('admin'); return; }
- window._moderationTab = 'complaints';
- openPanelModerationHub();
+ loadAdminUserComplaints();
  }
  else if (section === 'tickets') {
  if (role < 3) { tg.showAlert(tBlock('need_intern')); showPage('admin'); return; }
- window._moderationTab = 'tickets';
- openPanelModerationHub();
+ loadAdminSupportThreads();
  }
  else if (section === 'staff') {
- if (role < 4) { tg.showAlert(tBlock('need_mod') || tBlock('need_admin')); showPage('admin'); return; }
+ if (role < 5) { tg.showAlert(tBlock('need_admin')); showPage('admin'); return; }
  loadAdminStaff();
  }
  else if (section === 'analytics') {
@@ -24340,12 +24243,6 @@ function openAdminSection(section) {
 }
 
 function loadAnalyticsMenu() {
- setAdminSectionBack(function(){ showPage('admin'); });
- try {
-  var tEl = document.getElementById('admin-section-title');
-  if (tEl) tEl.textContent = (typeof tBlock==='function' && tBlock('analytics')) || 'Аналитика';
- } catch(e){}
- try { if (typeof setRoutePathReplace === 'function') setRoutePathReplace('admin/analytics'); } catch(e){}
  var box = document.getElementById('admin-content');
  var listingsTile = (userData && userData.role >= 5)
  ? '<button class="support-tile" onclick="openAnalytics(\'listings\')"><div class="support-tile-icon">🥧</div><div class="support-tile-title">' + (tBlock('analytics_list')) + '</div></button>'
@@ -24354,7 +24251,6 @@ function loadAnalyticsMenu() {
  '<div class="support-grid">' +
  '<button class="support-tile" onclick="openAnalytics(\'expenses\')"><div class="support-tile-icon">📤</div><div class="support-tile-title">' + (tBlock('analytics_exp')) + '</div></button>' +
  '<button class="support-tile" onclick="openAnalytics(\'income\')"><div class="support-tile-icon">📥</div><div class="support-tile-title">' + (tBlock('analytics_inc')) + '</div></button>' +
- '<button class="support-tile" onclick="openAnalytics(\'revenue\')"><div class="support-tile-icon">💹</div><div class="support-tile-title">' + (tBlock('analytics_rev') || 'Оборот и выручка') + '</div></button>' +
  '<button class="support-tile" onclick="openAdsAnalytics()"><div class="support-tile-icon">📣</div><div class="support-tile-title">' + (tBlock('analytics_ads')) + '</div></button>' +
  listingsTile +
  '<button class="support-tile" onclick="openVisitsAnalytics()"><div class="support-tile-icon">👁</div><div class="support-tile-title">' + (tBlock('analytics_visits') || 'Аналитика посещений') + '</div></button>' +
@@ -24362,7 +24258,7 @@ function loadAnalyticsMenu() {
 }
 async function openVisitsAnalytics() {
  document.getElementById('admin-section-title').textContent = tBlock('analytics_visits') || 'Аналитика посещений';
- setAdminSectionBack(function(){ loadAnalyticsMenu(); });
+ setAdminSectionBack(function(){ openAdminSection('analytics'); });
  var box = document.getElementById('admin-content');
  box.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
  try {
@@ -24400,162 +24296,30 @@ function defaultPeriod() {
  return { from: fmt(from), to: fmt(to) };
 }
 
-
-window._anPeriod = window._anPeriod || { mode: 'all', year: null, quarter: null, index: -1 };
-window._anQuarters = window._anQuarters || [];
-
-async function ensureAnQuarters() {
-  try {
-    var data = await apiGet('/api/admin/analytics/periods');
-    window._anQuarters = data.quarters || [];
-    return window._anQuarters;
-  } catch (e) {
-    window._anQuarters = window._anQuarters || [];
-    return window._anQuarters;
-  }
-}
-
-function anPeriodLabel() {
-  var p = window._anPeriod || { mode: 'all' };
-  if (p.mode === 'quarter' && p.year && p.quarter) {
-    var found = (window._anQuarters || []).find(function(q){ return q.year === p.year && q.quarter === p.quarter; });
-    if (found) return found.label || found.label_en;
-    return p.quarter + ' квартал ' + p.year + 'г';
-  }
-  return (typeof tBlock === 'function' ? tBlock('period_all') : null) || 'За весь период';
-}
-
-function anPeriodQuery() {
-  var p = window._anPeriod || { mode: 'all' };
-  if (p.mode === 'quarter' && p.year && p.quarter) {
-    return '&period=quarter&year=' + encodeURIComponent(p.year) + '&q=' + encodeURIComponent(p.quarter);
-  }
-  return '&period=all';
-}
-
-function renderAnPeriodBar(container) {
-  var wrap = document.createElement('div');
-  wrap.className = 'an-period-bar';
-  wrap.id = 'an-period-bar';
-  wrap.innerHTML =
-    '<button type="button" class="an-period-arrow" id="an-period-prev">‹</button>' +
-    '<div class="an-period-label" id="an-period-label">' + anPeriodLabel() + '</div>' +
-    '<button type="button" class="an-period-arrow" id="an-period-next">›</button>' +
-    '<div class="an-period-dropdown" id="an-period-dd" style="display:none"></div>';
-  container.appendChild(wrap);
-
-  function refreshLabel() {
-    var el = document.getElementById('an-period-label');
-    if (el) el.textContent = anPeriodLabel();
-  }
-  function closeDd() {
-    var dd = document.getElementById('an-period-dd');
-    if (dd) dd.style.display = 'none';
-  }
-  function openDd() {
-    var dd = document.getElementById('an-period-dd');
-    if (!dd) return;
-    var items = [{ mode: 'all', label: (typeof tBlock === 'function' ? tBlock('period_all') : null) || 'За весь период' }]
-      .concat((window._anQuarters || []).map(function(q){
-        return { mode: 'quarter', year: q.year, quarter: q.quarter, label: q.label };
-      }));
-    dd.innerHTML = items.map(function(it, idx){
-      var active = false;
-      var p = window._anPeriod || {};
-      if (it.mode === 'all' && p.mode === 'all') active = true;
-      if (it.mode === 'quarter' && p.mode === 'quarter' && p.year === it.year && p.quarter === it.quarter) active = true;
-      return '<button type="button" data-idx="' + idx + '" class="' + (active ? 'active' : '') + '">' + String(it.label).replace(/</g,'&lt;') + '</button>';
-    }).join('');
-    dd.style.display = 'block';
-    dd.querySelectorAll('button').forEach(function(btn){
-      btn.onclick = function() {
-        var idx = Number(btn.getAttribute('data-idx'));
-        var it = items[idx];
-        if (!it) return;
-        if (it.mode === 'all') {
-          window._anPeriod = { mode: 'all', year: null, quarter: null, index: -1 };
-        } else {
-          var qi = (window._anQuarters || []).findIndex(function(q){ return q.year === it.year && q.quarter === it.quarter; });
-          window._anPeriod = { mode: 'quarter', year: it.year, quarter: it.quarter, index: qi };
-        }
-        refreshLabel();
-        closeDd();
-        if (window._anCurrentKind) runAnalytics(window._anCurrentKind);
-      };
-    });
-  }
-
-  document.getElementById('an-period-label').onclick = function() {
-    var dd = document.getElementById('an-period-dd');
-    if (dd && dd.style.display === 'block') closeDd();
-    else openDd();
-  };
-  document.getElementById('an-period-prev').onclick = function() {
-    var list = window._anQuarters || [];
-    if (!list.length) return;
-    var p = window._anPeriod || { mode: 'all' };
-    if (p.mode === 'all') {
-      var q = list[0];
-      window._anPeriod = { mode: 'quarter', year: q.year, quarter: q.quarter, index: 0 };
-    } else {
-      var idx = typeof p.index === 'number' && p.index >= 0 ? p.index : list.findIndex(function(q){ return q.year===p.year && q.quarter===p.quarter; });
-      if (idx < 0) idx = 0;
-      if (idx >= list.length - 1) {
-        window._anPeriod = { mode: 'all', year: null, quarter: null, index: -1 };
-      } else {
-        var nq = list[idx + 1];
-        window._anPeriod = { mode: 'quarter', year: nq.year, quarter: nq.quarter, index: idx + 1 };
-      }
-    }
-    refreshLabel(); closeDd();
-    if (window._anCurrentKind) runAnalytics(window._anCurrentKind);
-  };
-  document.getElementById('an-period-next').onclick = function() {
-    var list = window._anQuarters || [];
-    if (!list.length) return;
-    var p = window._anPeriod || { mode: 'all' };
-    if (p.mode === 'all') {
-      var q = list[list.length - 1];
-      window._anPeriod = { mode: 'quarter', year: q.year, quarter: q.quarter, index: list.length - 1 };
-    } else {
-      var idx = typeof p.index === 'number' && p.index >= 0 ? p.index : list.findIndex(function(q){ return q.year===p.year && q.quarter===p.quarter; });
-      if (idx < 0) idx = 0;
-      if (idx <= 0) {
-        window._anPeriod = { mode: 'all', year: null, quarter: null, index: -1 };
-      } else {
-        var nq = list[idx - 1];
-        window._anPeriod = { mode: 'quarter', year: nq.year, quarter: nq.quarter, index: idx - 1 };
-      }
-    }
-    refreshLabel(); closeDd();
-    if (window._anCurrentKind) runAnalytics(window._anCurrentKind);
-  };
-}
-
-
 async function openAnalytics(kind) {
  if (kind === 'listings' && (!userData || userData.role < 5)) {
  tg.showAlert(tBlock('analytics_admin_only'));
  return;
  }
 
- // назад → меню выбора аналитики (не в панель)
- setAdminSectionBack(function(){ loadAnalyticsMenu(); });
- // URL без накопления истории степов
- try {
-  if (typeof setRoutePathReplace === 'function') setRoutePathReplace('admin/analytics/' + encodeURIComponent(kind));
- } catch(e){}
-
- var titles = { expenses: tBlock('analytics_exp'), income: tBlock('analytics_inc'), revenue: (tBlock('analytics_rev')||'Оборот и выручка'), listings: tBlock('analytics_list') };
+ var titles = { expenses: tBlock('analytics_exp'), income: tBlock('analytics_inc'), listings: tBlock('analytics_list') };
  document.getElementById('admin-section-title').textContent = titles[kind] || 'Аналитика';
- window._anCurrentKind = kind;
+ var p = defaultPeriod();
  var box = document.getElementById('admin-content');
  box.innerHTML = '';
 
- // period bar (calendar quarters) — for expenses/income/revenue; listings keep simple bar too
- await ensureAnQuarters();
- renderAnPeriodBar(box);
+ var period = document.createElement('div');
+ period.className = 'period-row';
+ period.innerHTML = '<div class="form-group" style="margin:0;"><label class="form-label" data-i18n="date_from">С</label><input class="form-input" type="date" id="an-from" value="' + p.from + '"></div>' +
+ '<div class="form-group" style="margin:0;"><label class="form-label" data-i18n="date_to">По</label><input class="form-input" type="date" id="an-to" value="' + p.to + '"></div>';
+ box.appendChild(period);
 
+ var btnShow = document.createElement('button');
+ btnShow.className = 'btn btn-secondary';
+ btnShow.style.marginBottom = '12px';
+ btnShow.textContent = tBlock('show');
+ btnShow.onclick = function() { runAnalytics(kind); };
+ box.appendChild(btnShow);
 
  var result = document.createElement('div');
  result.id = 'analytics-result';
@@ -24565,141 +24329,30 @@ async function openAnalytics(kind) {
  var btnPdf = document.createElement('button');
  btnPdf.className = 'btn';
  btnPdf.style.marginTop = '14px';
- if (kind === 'expenses' || kind === 'income' || kind === 'revenue') {
-  btnPdf.textContent = tBlock('download_excel') || 'Скачать Excel';
-  btnPdf.onclick = function() { downloadAnalyticsExcel(kind); };
- } else {
-  btnPdf.textContent = tBlock('download_report_pdf');
-  btnPdf.onclick = function() { downloadAnalyticsPdf(kind); };
- }
+ btnPdf.textContent = tBlock('download_report_pdf');
+ btnPdf.onclick = function() { downloadAnalyticsPdf(kind); };
  box.appendChild(btnPdf);
 
  runAnalytics(kind);
 }
 
-function xcodDonut(segments, centerHtml, size){
- size = size || 180;
- var r = 56, cx = 80, cy = 80, stroke = 22;
- var circ = 2 * Math.PI * r;
- var total = 0;
- segments.forEach(function(s){ total += Math.max(0, Number(s.value)||0); });
- if(total <= 0){
-  return '<div class="pa-donut-wrap" style="width:'+size+'px;height:'+size+'px">'
-   +'<svg viewBox="0 0 160 160" width="'+size+'" height="'+size+'">'
-   +'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="rgba(128,128,128,0.25)" stroke-width="'+stroke+'"/>'
-   +'</svg><div class="pa-donut-center">'+centerHtml+'</div></div>';
- }
- var offset = 0, arcs = '';
- segments.forEach(function(s){
-  var v = Math.max(0, Number(s.value)||0);
-  if(v <= 0) return;
-  var len = (v / total) * circ;
-  arcs += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+s.color+'" stroke-width="'+stroke+'" '
-   +'stroke-dasharray="'+len.toFixed(2)+' '+(circ-len).toFixed(2)+'" '
-   +'stroke-dashoffset="'+(-offset).toFixed(2)+'" stroke-linecap="butt" '
-   +'transform="rotate(-90 '+cx+' '+cy+')"/>';
-  offset += len;
- });
- return '<div class="pa-donut-wrap" style="width:'+size+'px;height:'+size+'px">'
-  +'<svg viewBox="0 0 160 160" width="'+size+'" height="'+size+'">'+arcs+'</svg>'
-  +'<div class="pa-donut-center">'+centerHtml+'</div></div>';
-}
-function xcodLegend(items){
- return '<div class="pa-legend">'+items.map(function(it){
-  return '<div class="pa-legend-item"><span class="pa-swatch" style="background:'+it.color+'"></span>'
-   +'<span class="pa-legend-label">'+String(it.label||'').replace(/</g,'&lt;')+'</span>'
-   +(it.value!=null?'<span class="pa-legend-val">'+String(it.value)+'</span>':'')
-   +'</div>';
- }).join('')+'</div>';
-}
-var XCOD_AN_COLORS = ['#2ea6ff','#34c759','#ff9500','#ff3b30','#af52de','#5ac8fa','#ffcc00','#8e8e93'];
-
 async function runAnalytics(kind) {
- window._anCurrentKind = kind;
+ var from = document.getElementById('an-from').value;
+ var to = document.getElementById('an-to').value;
  var box = document.getElementById('analytics-result');
  box.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
  try {
- var data = await apiGet('/api/admin/analytics/summary?kind=' + encodeURIComponent(kind) + anPeriodQuery());
+ var data = await apiGet('/api/admin/analytics/summary?kind=' + encodeURIComponent(kind) + '&from=' + from + '&to=' + to);
  if (kind === 'listings') {
  box.innerHTML = renderListingsChart(data.categories || []) +
  '<div class="info-block" style="margin-top:10px;">' + tBlock('total_listings') + ': <b>' + (data.total || 0) + '</b></div>';
- } else if (kind === 'revenue') {
-  var inc = Number(data.income_total||0), exp = Number(data.expense_total||0);
-  var cr = Number(data.cr||0);
-  var netAmt = Number(data.revenue_net != null ? data.revenue_net : (inc - exp));
-  var main = [
-   {value:inc,color:'#34c759',label:(tBlock('analytics_inc')||'Доходы')},
-   {value:exp,color:'#ff3b30',label:(tBlock('analytics_exp')||'Расходы')}
-  ];
-  var rev = [
-   {value:inc,color:'#34c759',label:(tBlock('an_topups')||'Пополнения')},
-   {value:exp,color:'#ff9500',label:(tBlock('an_withdrawals')||'Выводы')}
-  ];
-  var html = '<div class="pa-block">';
-  html += xcodDonut(main, '<div class="pa-cr-label">CR</div><div class="pa-cr-val">~ '+cr.toFixed(1).replace('.',',')+'%</div>', 190);
-  html += xcodLegend([
-   {color:'#34c759',label:(tBlock('analytics_inc')||'Доходы'),value:inc.toFixed(2)+' $'},
-   {color:'#ff3b30',label:(tBlock('analytics_exp')||'Расходы'),value:exp.toFixed(2)+' $'}
-  ]);
-  html += '</div>';
-  html += '<div class="pa-block" style="margin-top:8px">';
-  html += '<div class="pa-section-label">'+(tBlock('an_rev_detail')||'Пополнения и выводы')+'</div>';
-  html += xcodDonut(rev, '<div class="pa-cr-label">'+(tBlock('an_net')||'Итого')+'</div><div class="pa-cr-val" style="font-size:16px">'+netAmt.toFixed(0)+'</div>', 150);
-  html += '<div class="pa-total-line">'+netAmt.toFixed(2)+' $</div>';
-  html += xcodLegend([
-   {color:'#34c759',label:(tBlock('an_topups')||'Пополнения'),value:inc.toFixed(2)+' $'},
-   {color:'#ff9500',label:(tBlock('an_withdrawals')||'Выводы'),value:exp.toFixed(2)+' $'}
-  ]);
-  html += '</div>';
-  html += '<div class="pa-meta">';
-  html += '<div class="pa-meta-row"><span>'+(tBlock('an_gross')||'Валовая прибыль')+'</span><b>'+Number(data.gross_profit||0).toFixed(2)+' $</b></div>';
-  html += '<div class="pa-meta-row"><span>'+(tBlock('an_operating')||'Операционная прибыль (−20%)')+'</span><b>'+Number(data.operating_profit||0).toFixed(2)+' $</b></div>';
-  html += '<div class="pa-meta-row"><span>'+(tBlock('an_net_usn')||'Чистая прибыль (−15% УСН)')+'</span><b>'+Number(data.net_profit||0).toFixed(2)+' $</b></div>';
-  html += '<div class="pa-meta-row" style="margin-top:8px;border-top:1px solid rgba(128,128,128,0.2);padding-top:8px;"><span style="font-weight:700;">'+(tBlock('an_reserve20')||'Баланс 20% отчислений')+'</span><b>'+Number(data.reserve_20||0).toFixed(2)+' $</b></div>';
-  html += '</div>';
-  box.innerHTML = html;
  } else {
-  var segs = (data.segments||[]).map(function(s,i){
-   return {value:Number(s.value||0), color:XCOD_AN_COLORS[i%XCOD_AN_COLORS.length], label:s.label||('#'+(i+1))};
-  });
-  var total = Number(data.total||0);
-  var label = kind === 'expenses' ? tBlock('payout_sum') : tBlock('topup_sum');
-  var html2 = '';
-  if(segs.length){
-   html2 += '<div class="pa-block">';
-   html2 += xcodDonut(segs, '<div class="pa-cr-label">Σ</div><div class="pa-cr-val">'+total.toFixed(0)+'</div>', 190);
-   html2 += '<div class="pa-total-line">'+total.toFixed(2)+' $</div>';
-   html2 += xcodLegend(segs.map(function(s){ return {color:s.color,label:s.label,value:Number(s.value).toFixed(2)+' $'}; }));
-   html2 += '</div>';
-   // method summary
-   if (data.summary) {
-     html2 += '<div class="pa-meta" style="margin-top:8px;">';
-     if (kind === 'income') {
-       html2 += '<div class="pa-meta-row"><span>СБП</span><b>'+Number(data.summary.sbp||0).toFixed(2)+' $</b></div>';
-       html2 += '<div class="pa-meta-row"><span>Криптовалюта</span><b>'+Number(data.summary.crypto||0).toFixed(2)+' $</b></div>';
-       html2 += '<div class="pa-meta-row"><span>Telegram Stars</span><b>'+Number(data.summary.stars||0).toFixed(2)+' $</b></div>';
-     } else {
-       html2 += '<div class="pa-meta-row"><span>СБП</span><b>'+Number(data.summary.sbp||0).toFixed(2)+' $</b></div>';
-       html2 += '<div class="pa-meta-row"><span>Карта</span><b>'+Number(data.summary.card||0).toFixed(2)+' $</b></div>';
-       html2 += '<div class="pa-meta-row"><span>Криптовалюта</span><b>'+Number(data.summary.crypto||0).toFixed(2)+' $</b></div>';
-     }
-     html2 += '</div>';
-   }
-   // all-time quarters list
-   if (data.quarters_summary && data.quarters_summary.length) {
-     html2 += '<div class="pa-section-label" style="margin-top:12px;">'+(tBlock('an_by_quarters')||'По кварталам')+'</div>';
-     data.quarters_summary.forEach(function(q){
-       var val = kind==='expenses' ? q.expenses : q.income;
-       html2 += '<div class="pa-meta-row"><span>'+String(q.label||'').replace(/</g,'&lt;')+'</span><b>'+Number(val||0).toFixed(2)+' $</b></div>';
-     });
-   }
-  } else {
-   html2 += '<div class="wallet-balance" style="padding:20px 0;"><div class="wallet-amount">' +
-    total.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}) +
-    ' <small>$</small></div></div>';
-  }
-  html2 += '<div class="info-block">' + label + ' · ' + (data.count || 0) + ' ' + tBlock('operations') + '</div>';
-  box.innerHTML = html2;
+ var label = kind === 'expenses' ? tBlock('payout_sum') : tBlock('topup_sum');
+ box.innerHTML =
+ '<div class="wallet-balance" style="padding:20px 0;"><div class="wallet-amount">' +
+ Number(data.total || 0).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}) +
+ ' <small>$</small></div></div>' +
+ '<div class="info-block">' + label + ' · ' + (data.count || 0) + ' ' + tBlock('operations') + '</div>';
  }
  } catch (e) {
  box.innerHTML = '<div class="empty"><div class="icon">❌</div>' + e.message + '</div>';
@@ -24731,20 +24384,15 @@ function renderListingsChart(cats) {
 }
 
 async function downloadAnalyticsPdf(kind) {
+ var from = document.getElementById('an-from').value;
+ var to = document.getElementById('an-to').value;
  try {
  tg.showAlert && tg.showAlert(tBlock('report_building'));
- var p = window._anPeriod || { mode: 'all' };
- var payload = { kind: kind };
- if (p.mode === 'quarter' && p.year && p.quarter) {
-  payload.period = 'quarter';
-  payload.year = p.year;
-  payload.q = p.quarter;
- } else {
-  payload.period = 'all';
-  payload.from = '2000-01-01';
-  payload.to = '2099-12-31';
- }
- await apiPost('/api/admin/analytics/report.send', payload);
+ await apiPost('/api/admin/analytics/report.send', {
+ kind: kind,
+ from: from,
+ to: to
+ });
  if (tg.showAlert) tg.showAlert(tBlock('report_ready_bot'));
  else alert('Файл готов — проверьте сообщения бота');
  } catch (e) {
@@ -24752,38 +24400,6 @@ async function downloadAnalyticsPdf(kind) {
  else alert(e.message);
  }
 }
-
-async function downloadAnalyticsExcel(kind) {
- try {
-  if (tg.showAlert) tg.showAlert(tBlock('report_building') || 'Building…');
-  var base = (typeof API_BASE !== 'undefined' ? API_BASE : '').replace(/\/$/,'');
-  var url = base + '/api/admin/analytics/excel?kind=' + encodeURIComponent(kind) + anPeriodQuery();
-  var headers = {};
-  try {
-   if (typeof getAuthHeaders === 'function') headers = getAuthHeaders() || {};
-   else if (window.Telegram && Telegram.WebApp && Telegram.WebApp.initData) {
-    headers['X-Telegram-Init-Data'] = Telegram.WebApp.initData;
-   }
-  } catch(e){}
-  var r = await fetch(url, {headers: headers, credentials:'omit'});
-  if(!r.ok){
-   var err = 'HTTP '+r.status;
-   try { var j = await r.json(); err = j.error || err; } catch(e){}
-   throw new Error(err);
-  }
-  var blob = await r.blob();
-  var a = document.createElement('a');
-  var href = URL.createObjectURL(blob);
-  a.href = href;
-  a.download = kind + '_' + from + '_' + to + '.xlsx';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){ URL.revokeObjectURL(href); }, 2000);
- } catch (e) {
-  if (tg.showAlert) tg.showAlert(e.message);
-  else alert(e.message);
- }
-}
-
 
 
 
@@ -25746,13 +25362,11 @@ function updateAdminModTiles() {
     var vTile = document.querySelector("button[onclick*=\"openAdminSection('verification')\"]");
     var cTile = document.querySelector("button[onclick*=\"openAdminSection('complaints')\"]");
     var tTile = document.querySelector("button[onclick*=\"openAdminSection('tickets')\"]");
-    var jTile = document.getElementById('admin-jobs-tile');
     // verification: admin+ (5+)
     if (vTile) vTile.style.display = (role >= 5) ? '' : 'none';
-    // complaints: intern+ (3+) — tickets & jobs moved to staff → applications
+    // complaints & tickets: intern+ (3+)
     if (cTile) cTile.style.display = (role >= 3) ? '' : 'none';
     if (tTile) tTile.style.display = (role >= 3) ? '' : 'none';
-    if (jTile) jTile.style.display = 'none';
   } catch (e) {}
 }
 
@@ -25976,54 +25590,8 @@ async function adminDecideVerify(uid, decision) {
     try { tg.showAlert(e.message || 'Error'); } catch(e2){}
   }
 }
-
-function openPanelModerationHub() {
-  try { setAdminSectionBack(function(){ showPage('admin'); }); } catch (e) {}
-  var tab = window._moderationTab || 'complaints';
-  try {
-    if (typeof setRoutePathReplace === 'function') {
-      setRoutePathReplace('admin/' + (tab === 'tickets' ? 'tickets' : 'complaints'));
-    }
-  } catch (e) {}
-  try {
-    var tEl = document.getElementById('admin-section-title');
-    if (tEl) {
-      tEl.textContent = tab === 'tickets'
-        ? ((typeof tBlock === 'function' && tBlock('mod_tickets')) || 'Модерация обращений')
-        : ((typeof tBlock === 'function' && tBlock('mod_complaints')) || 'Модерация жалоб');
-    }
-  } catch (e) {}
-  renderModerationHub();
-}
-
-function setModerationTab(tab) {
-  window._moderationTab = (tab === 'tickets') ? 'tickets' : 'complaints';
-  openPanelModerationHub();
-}
-
-function renderModerationHub() {
-  var tab = window._moderationTab || 'complaints';
-  var box = document.getElementById('admin-content');
-  if (!box) return;
-  var h = '';
-  h += '<div class="seg-toggle" id="mod-hub-seg" style="grid-template-columns:1fr 1fr;gap:6px;width:100%;box-sizing:border-box;margin-bottom:12px;">';
-  h += '<button type="button" class="' + (tab === 'complaints' ? 'active' : '') + '" onclick="setModerationTab(\'complaints\')">' +
-    ((typeof tBlock === 'function' && (tBlock('mod_complaints_tab') || tBlock('mod_complaints'))) || 'Жалобы') + '</button>';
-  h += '<button type="button" class="' + (tab === 'tickets' ? 'active' : '') + '" onclick="setModerationTab(\'tickets\')">' +
-    ((typeof tBlock === 'function' && (tBlock('mod_tickets_tab') || tBlock('mod_tickets'))) || 'Обращения') + '</button>';
-  h += '</div>';
-  h += '<div id="mod-hub-body"><div class="loading"><div class="spinner"></div></div></div>';
-  box.innerHTML = h;
-  try { showPage('admin-section'); } catch (e) {}
-  if (tab === 'tickets') {
-    loadAdminSupportThreads();
-  } else {
-    loadAdminUserComplaints();
-  }
-}
-
 async function loadAdminUserComplaints() {
-  var box = document.getElementById('mod-hub-body') || document.getElementById('admin-content') || document.getElementById('admin-section-list');
+  var box = document.getElementById('admin-content') || document.getElementById('admin-section-list');
   if (!box) return;
   box.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
   try {
@@ -26283,206 +25851,36 @@ async function setJobStatus(id, status) {
  } catch (e) { tg.showAlert(e.message); }
 }
 
-
 async function loadAdminStaff() {
-  setAdminSectionBack(function(){ showPage('admin'); });
-  try { if (typeof setRoutePathReplace === 'function') setRoutePathReplace('admin/staff'); } catch(e){}
-  var box = document.getElementById('admin-content');
-  box.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
-  try {
-    var data = await apiGet('/api/admin/staff');
-    var staff = (data.staff || []).filter(function(s){ return Number(s.role || 0) > 0; });
-    staff.sort(function(a,b){ return Number(b.role||0) - Number(a.role||0) || Number(a.user_id||0) - Number(b.user_id||0); });
-    _adminCache.staff = staff;
-    window._staffListMode = 'main';
-    renderStaffMainList();
-  } catch (e) {
-    box.innerHTML = '<div class="empty"><div class="icon">❌</div>' + (e.message || e) + '</div>';
-  }
+ var box = document.getElementById('admin-content');
+ box.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+ try {
+ var data = await apiGet('/api/admin/staff');
+ var staff = data.staff || [];
+ _adminCache.staff = staff;
+ var html = '';
+ if (userData.role >= 5) {
+ html += '<button class="btn" style="margin-bottom:12px;" onclick="showPage(\'admin-add-staff\')">' + tBlock('add_staff') + '</button>';
+ }
+ if (!staff.length) {
+ html += '<div class="empty">' + tBlock('no_staff') + '</div>';
+ box.innerHTML = html;
+ return;
+ }
+ html += staff.map(function(s) {
+ var nick = s.username ? ('@' + s.username) : ((s.first_name || '') + ' ' + (s.last_name || '')).trim() || ('ID ' + s.user_id);
+ nick = String(nick).replace(/</g, '&lt;');
+ return '<div class="list-item" style="cursor:pointer;" onclick="openStaffDetail(' + s.user_id + ')">' +
+ '<div class="top"><div class="title"><span class="seller-link" data-uid="' + s.user_id + '" onclick="return goProfile(' + s.user_id + ', event)">' + nick + '</span></div>' +
+ '<span class="badge badge-processing">' + (roleName(s.role) || "").replace(/</g,'&lt;') + '</span></div>' +
+ '<div class="subtitle">ID: ' + s.user_id + ' · ' + tBlock('balance_title') + ': ' + s.balance + '$</div></div>';
+ }).join('');
+ box.innerHTML = html;
+ bindProfileLinks(box);
+ } catch (e) {
+ box.innerHTML = '<div class="empty"><div class="icon">❌</div>' + e.message + '</div>';
+ }
 }
-
-function staffItemHtml(s) {
-  var nick = s.username ? ('@' + s.username) : ((s.first_name || '') + ' ' + (s.last_name || '')).trim() || ('ID ' + s.user_id);
-  nick = String(nick).replace(/</g, '&lt;');
-  var star = (window.MANDATORY_USERS && window.MANDATORY_USERS.indexOf(Number(s.user_id)) >= 0)
-    ? '<span style="color:var(--button);margin-right:4px;">★</span>' : '';
-  var uname = s.username
-    ? ('<span class="seller-link" data-uid="' + s.user_id + '" onclick="return goProfile(' + s.user_id + ', event)">@' + String(s.username).replace(/</g,'&lt;') + '</span>')
-    : ('ID ' + s.user_id);
-  return '<div class="list-item" style="cursor:pointer;" onclick="openStaffDetail(' + s.user_id + ')">' +
-    '<div class="top"><div class="title">' + star + uname + '</div>' +
-    '<span class="badge badge-processing">' + (roleName(s.role) || '').replace(/</g,'&lt;') + '</span></div>' +
-    '<div class="subtitle">ID: ' + s.user_id + ' · ' + tBlock('balance_title') + ': ' + (s.balance != null ? s.balance : '0') + '$</div></div>';
-}
-
-function renderStaffMainList() {
-  var box = document.getElementById('admin-content');
-  if (!box) return;
-  var staff = _adminCache.staff || [];
-  var top = staff.slice(0, 5);
-  var html = '';
-  if (!staff.length) {
-    html = '<div class="empty">' + (tBlock('no_staff') || 'Нет сотрудников') + '</div>';
-  } else {
-    html = top.map(staffItemHtml).join('');
-    if (staff.length >= 5) {
-      html += '<button type="button" class="staff-more-btn" onclick="openStaffAllList()">' +
-        '<span class="icon-list" aria-hidden="true"><i></i><i></i><i></i></span>' +
-        '<span>' + (tBlock('staff_show_all') || 'Все сотрудники') + ' (' + staff.length + ')</span></button>';
-    }
-  }
-  // bottom actions — same drawn icons as Advinced traffic project
-  if (userData && userData.role >= 4) {
-    html += '<div class="staff-bottom-actions">';
-    html += '<button type="button" class="btn" onclick="openStaffAdd()">' +
-      '<span class="icon-plus-blue" aria-hidden="true"></span>' +
-      '<span>' + (tBlock('staff_add') || tBlock('add_staff') || 'Добавить') + '</span></button>';
-    html += '<button type="button" class="btn btn-secondary" onclick="openStaffApps()">' +
-      '<span class="icon-apps-blue" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
-      '<span>' + (tBlock('staff_apps') || 'Заявки') + '</span></button>';
-    html += '</div>';
-  }
-  box.innerHTML = html;
-  bindProfileLinks(box);
-}
-
-function openStaffAllList() {
-  window._staffListMode = 'all';
-  setAdminSectionBack(function(){ loadAdminStaff(); });
-  try { if (typeof setRoutePathReplace === 'function') setRoutePathReplace('admin/staff/all'); } catch(e){}
-  try {
-    var tEl = document.getElementById('admin-section-title');
-    if (tEl) tEl.textContent = (tBlock('staff_show_all') || 'Все сотрудники');
-  } catch(e){}
-  var box = document.getElementById('admin-content');
-  var html = '<div class="form-group" style="margin:0 0 10px;">' +
-    '<input class="form-input" type="text" id="staff-search-input" placeholder="' + (tBlock('search') || 'Поиск') + '" ' +
-    'oninput="renderStaffAllList()" autocomplete="off">' +
-    '</div><div id="staff-all-list"></div>';
-  box.innerHTML = html;
-  renderStaffAllList();
-}
-
-function renderStaffAllList() {
-  var box = document.getElementById('staff-all-list');
-  if (!box) return;
-  var q = ((document.getElementById('staff-search-input') || {}).value || '').trim().toLowerCase();
-  var staff = (_adminCache.staff || []).slice();
-  if (q) {
-    staff = staff.filter(function(s) {
-      var id = String(s.user_id || '');
-      var un = String(s.username || '').toLowerCase();
-      var fn = String(s.first_name || '').toLowerCase();
-      return id.indexOf(q) >= 0 || un.indexOf(q) >= 0 || fn.indexOf(q) >= 0 || ('@' + un).indexOf(q) >= 0;
-    });
-  }
-  if (!staff.length) {
-    box.innerHTML = '<div class="empty">' + (q ? (tBlock('staff_not_found') || 'Пользователь не найден') : (tBlock('no_staff') || 'Нет сотрудников')) + '</div>';
-    return;
-  }
-  box.innerHTML = staff.map(staffItemHtml).join('');
-  bindProfileLinks(box);
-}
-
-function openStaffAdd() {
-  if (!userData || userData.role < 4) {
-    try { tg.showAlert(tBlock('need_mod') || 'У вас недостаточно прав для этой функции'); } catch(e){}
-    return;
-  }
-  setAdminSectionBack(function(){ loadAdminStaff(); });
-  try { if (typeof setRoutePathReplace === 'function') setRoutePathReplace('admin/staff/add'); } catch(e){}
-  var box = document.getElementById('admin-content');
-  box.innerHTML =
-    '<div class="form-group"><label class="form-label">ID</label>' +
-    '<input class="form-input" type="number" id="staff-add-id" placeholder="ID" inputmode="numeric">' +
-    '<div id="staff-add-err" style="color:#ff3b30;font-size:12px;margin-top:4px;display:none;"></div></div>' +
-    '<button type="button" class="btn" onclick="staffSearchUser()">' + (tBlock('search') || 'Найти') + '</button>' +
-    '<div id="staff-add-result" style="margin-top:12px;"></div>';
-}
-
-async function staffSearchUser() {
-  var el = document.getElementById('staff-add-id');
-  var err = document.getElementById('staff-add-err');
-  var res = document.getElementById('staff-add-result');
-  var id = parseInt((el && el.value) || '', 10);
-  if (err) { err.style.display = 'none'; err.textContent = ''; }
-  if (!id || id < 1) {
-    if (err) { err.textContent = (tBlock('staff_enter_id') || 'Введите числовой ID'); err.style.display = 'block'; }
-    return;
-  }
-  res.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
-  try {
-    var data = await apiGet('/api/admin/users/' + id);
-    var u = data.user || data;
-    if (!u || !u.user_id && !u.id) {
-      res.innerHTML = '<div class="empty">' + (tBlock('staff_not_found') || 'Пользователь не найден') + '</div>';
-      return;
-    }
-    u.user_id = u.user_id || u.id;
-    res.innerHTML = staffItemHtml(u);
-    // override click to assign mode
-    res.querySelector('.list-item').onclick = function() { openStaffDetail(u.user_id, { assign: true, user: u }); };
-    bindProfileLinks(res);
-  } catch (e) {
-    res.innerHTML = '<div class="empty">' + (tBlock('staff_not_found') || 'Пользователь не найден') + '</div>';
-  }
-}
-
-function openStaffApps() {
-  if (!userData || userData.role < 4) {
-    try { tg.showAlert(tBlock('need_mod') || 'У вас недостаточно прав для этой функции'); } catch(e){}
-    return;
-  }
-  setAdminSectionBack(function(){ loadAdminStaff(); });
-  try { if (typeof setRoutePathReplace === 'function') setRoutePathReplace('admin/staff/apps'); } catch(e){}
-  try {
-    var tEl = document.getElementById('admin-section-title');
-    if (tEl) tEl.textContent = (tBlock('staff_apps') || 'Заявки');
-  } catch(e){}
-  var box = document.getElementById('admin-content');
-  var html = '<div class="support-grid">';
-  // job applications — admin+ (role 5) historically, keep 5 for jobs, 4+ for tickets
-  if (userData.role >= 5) {
-    html += '<button class="support-tile" onclick="openStaffAppsJobs()">' +
-      '<div class="support-tile-icon">💼</div>' +
-      '<div class="support-tile-title">' + (tBlock('mod_jobs') || 'Заявки на работу') + '</div></button>';
-  }
-  html += '<button class="support-tile" onclick="openStaffAppsTickets()">' +
-    '<div class="support-tile-icon">💬</div>' +
-    '<div class="support-tile-title">' + (tBlock('mod_tickets') || 'Модерация обращений') + '</div></button>';
-  html += '</div>';
-  box.innerHTML = html;
-  showPage('admin-section');
-}
-
-async function openStaffAppsJobs() {
-  if (!userData || userData.role < 5) {
-    try { tg.showAlert(tBlock('need_admin') || 'Нужны права администратора'); } catch(e){}
-    return;
-  }
-  setAdminSectionBack(function(){ openStaffApps(); });
-  try { if (typeof setRoutePathReplace === 'function') setRoutePathReplace('admin/staff/apps/jobs'); } catch(e){}
-  try {
-    var tEl = document.getElementById('admin-section-title');
-    if (tEl) tEl.textContent = (tBlock('mod_jobs') || 'Заявки на работу');
-  } catch(e){}
-  await loadAdminJobs();
-}
-
-async function openStaffAppsTickets() {
-  if (!userData || userData.role < 3) {
-    try { tg.showAlert(tBlock('need_intern') || 'Недостаточно прав'); } catch(e){}
-    return;
-  }
-  setAdminSectionBack(function(){ openStaffApps(); });
-  try { if (typeof setRoutePathReplace === 'function') setRoutePathReplace('admin/staff/apps/tickets'); } catch(e){}
-  try {
-    var tEl = document.getElementById('admin-section-title');
-    if (tEl) tEl.textContent = (tBlock('mod_tickets') || 'Модерация обращений');
-  } catch(e){}
-  await loadAdminSupportThreads();
-}
-
 
 
 async function adminStaffLeave(uid, kind) {
@@ -26502,154 +25900,55 @@ async function adminStaffLeave(uid, kind) {
  }
 }
 
-
-function openStaffDetail(uid, opts) {
- opts = opts || {};
- if (userData.role < 4) {
-  try { tg.showAlert(tBlock('need_mod') || 'У вас недостаточно прав для этой функции'); } catch(e){}
-  return;
+function openStaffDetail(uid) {
+ if (userData.role < 5) {
+ tg.showAlert(tBlock('need_admin'));
+ return;
  }
- var s = opts.user || (_adminCache.staff || []).find(function(x){ return Number(x.user_id) === Number(uid); });
- if (!s) {
-  // try fetch
-  apiGet('/api/admin/users/' + uid).then(function(data){
-    var u = data.user || data;
-    if (!u || !(u.user_id || u.id)) { try { tg.showAlert(tBlock('staff_not_found')||'Пользователь не найден'); } catch(e){} return; }
-    u.user_id = u.user_id || u.id;
-    openStaffDetail(u.user_id, { user: u, assign: opts.assign });
-  }).catch(function(){ try { tg.showAlert(tBlock('staff_not_found')||'Пользователь не найден'); } catch(e){} });
-  return;
- }
- s.user_id = s.user_id || s.id;
+ var s = (_adminCache.staff || []).find(function(x){ return x.user_id === uid; });
+ if (!s) { tg.showAlert(tBlock('staff_nf')); return; }
  window._currentStaff = s;
- setAdminSectionBack(function(){
-  if (window._staffListMode === 'all') openStaffAllList();
-  else loadAdminStaff();
- });
- try { if (typeof setRoutePathReplace === 'function') setRoutePathReplace('admin/staff/' + s.user_id); } catch(e){}
-
  var name = s.username ? ('@' + s.username) : (s.first_name || ('ID ' + s.user_id));
- var titleEl = document.getElementById('admin-section-title');
+ var titleEl = document.getElementById('staff-detail-title');
  if (titleEl) titleEl.textContent = name;
-
- var myRole = Number(userData.role || 0);
- var targetRole = Number(s.role || 0);
- var isMandatory = (window.MANDATORY_USERS || []).indexOf(Number(s.user_id)) >= 0;
+ var roles = [
+ { id: 0, name: tBlock('role_user') },
+ { id: 1, name: tBlock('role_partner') },
+ { id: 2, name: tBlock('role_corp') },
+ { id: 3, name: tBlock('role_intern') },
+ { id: 4, name: tBlock('role_mod') },
+ { id: 5, name: tBlock('role_admin') },
+ { id: 6, name: tBlock('role_owner') }
+ ];
+ var roleBtns = roles.filter(function(r){
+ return r.id !== s.role && r.id <= userData.role && (r.id < 6 || userData.role >= 6);
+ }).map(function(r) {
+ return '<button class="btn btn-secondary" style="margin-bottom:6px;" onclick="adminSetStaffRole(' + s.user_id + ', ' + r.id + ')">' + r.name + '</button>';
+ }).join('');
 
  var nickHtml = s.username
-  ? ('<span class="seller-link" data-uid="' + s.user_id + '" onclick="return goProfile(' + s.user_id + ', event)">@' + String(s.username).replace(/</g,'&lt;') + '</span>')
-  : ('ID ' + s.user_id);
-
- var box = document.getElementById('admin-content');
+ ? ('<span class="seller-link" data-uid="' + s.user_id + '" onclick="return goProfile(' + s.user_id + ', event)">@' + String(s.username).replace(/</g,'&lt;') + '</span>')
+ : '—';
  var html = '<div class="info-block">' +
-  '<b>ID:</b> ' + s.user_id +
-  (s.username ? (' · ' + nickHtml) : '') + '<br>' +
-  '<b>' + (tBlock('privilege')||'Роль') + ':</b> ' + (roleName(targetRole) || '—') + '<br>' +
-  '<b>' + (tBlock('balance_title')||'Баланс') + ':</b> ' + (s.balance != null ? s.balance : '0') + ' $' +
-  (isMandatory ? ('<br><span style="color:var(--button);">★ ' + (tBlock('staff_mandatory')||'Обязательный сотрудник') + '</span>') : '') +
-  '</div>';
-
- // actions: change role | change balance | block
- html += '<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">';
- html += '<div style="display:flex;gap:8px;">';
- html += '<button type="button" class="btn" style="flex:1;" onclick="staffShowRolePicker(' + s.user_id + ')">' + (tBlock('change_role')||'Изменить роль') + '</button>';
- html += '<button type="button" class="btn btn-secondary" style="flex:1;" onclick="staffShowBalanceEditor(' + s.user_id + ',' + Number(s.balance||0) + ')">' + (tBlock('change_balance')||'Изменить баланс') + '</button>';
- html += '</div>';
- html += '<button type="button" class="btn btn-secondary" style="width:100%;" onclick="staffShowBan(' + s.user_id + ')">' + (tBlock('staff_block')||'Заблокировать') + '</button>';
- html += '</div>';
- html += '<div id="staff-action-panel" style="margin-top:12px;"></div>';
-
- // leave buttons for admin+
- if (myRole >= 5) {
-  html += '<div style="display:flex;gap:8px;margin-top:10px;">' +
-   '<button type="button" class="btn btn-secondary" style="flex:1;" onclick="adminStaffLeave(' + s.user_id + ',\'dayoff\')">' + (tBlock('dayoff')||'Отгул') + '</button>' +
-   '<button type="button" class="btn btn-secondary" style="flex:1;" onclick="adminStaffLeave(' + s.user_id + ',\'vacation\')">' + (tBlock('vacation')||'Отпуск') + '</button>' +
-   '</div>';
- }
-
- box.innerHTML = html;
- showPage('admin-section');
- bindProfileLinks(box);
+ '<b>' + tBlock('name') + ':</b> ' + (s.first_name || '—') + '<br>' +
+ '<b>' + tBlock('username') + ':</b> ' + nickHtml + '<br>' +
+ '<b>ID:</b> ' + s.user_id + '<br>' +
+ '<b>' + tBlock('privilege') + ':</b> ' + roleName(s.role) + '<br>' +
+ '<b>' + tBlock('balance_title') + ':</b> ' + s.balance + '$' +
+ '</div>' +
+ '<div class="section-title" style="font-size:16px;">' + tBlock('change_role') + '</div>' +
+ (roleBtns || '<div class="info-block">' + tBlock('no_roles_available') + '</div>') +
+ '<div class="section-title" style="font-size:16px;margin-top:16px;">' + tBlock('change_balance') + '</div>' +
+ '<div class="form-group"><label class="form-label">' + tBlock('new_balance') + ' ($)</label>' +
+ '<input class="form-input" type="number" id="staff-balance-input" value="' + s.balance + '"></div>' +
+ '<button class="btn" data-i18n="save_balance" onclick="adminSetStaffBalance(' + s.user_id + ')">Сохранить баланс</button>' +
+ '<div style="display:flex;gap:8px;margin-top:10px;">' +
+ '<button type="button" class="btn btn-secondary" style="flex:1;" onclick="adminStaffLeave(' + s.user_id + ',\'dayoff\')">' + tBlock('dayoff') + '</button>' +
+ '<button type="button" class="btn btn-secondary" style="flex:1;" onclick="adminStaffLeave(' + s.user_id + ',\'vacation\')">' + tBlock('vacation_short') + '</button>' +
+ '</div>';
+ document.getElementById('staff-detail-content').innerHTML = html;
+ showPage('admin-staff-detail');
 }
-
-function staffShowRolePicker(uid) {
-  var s = window._currentStaff || {};
-  var myRole = Number(userData.role || 0);
-  var targetRole = Number(s.role || 0);
-  var isMandatory = (window.MANDATORY_USERS || []).indexOf(Number(uid)) >= 0;
-  var panel = document.getElementById('staff-action-panel');
-  if (!panel) return;
-  if (isMandatory) {
-    panel.innerHTML = '<div class="empty" style="color:#ff3b30;">' + (tBlock('staff_mandatory_lock')||'Роль обязательного сотрудника нельзя изменить') + '</div>';
-    return;
-  }
-  // hierarchy: mod(4) up to intern(3), admin(5) up to mod(4), owner(6) any
-  var maxAssign = myRole >= 6 ? 6 : (myRole >= 5 ? 4 : (myRole >= 4 ? 3 : -1));
-  if (maxAssign < 0 || targetRole >= myRole && myRole < 6) {
-    panel.innerHTML = '<div class="empty" style="color:#ff3b30;">' + (tBlock('need_mod')||'У вас недостаточно прав для этой функции') + '</div>';
-    return;
-  }
-  var roles = [
-    {id:1,name:tBlock('role_partner')||'Партнёр'},
-    {id:2,name:tBlock('role_corp')||'Корпоративный'},
-    {id:3,name:tBlock('role_intern')||'Стажёр'},
-    {id:4,name:tBlock('role_mod')||'Модератор'},
-    {id:5,name:tBlock('role_admin')||'Админ'},
-    {id:6,name:tBlock('role_owner')||'Владелец'}
-  ].filter(function(r){ return r.id <= maxAssign && r.id !== targetRole; });
-  var html = '<div class="section-title" style="font-size:15px;">' + (tBlock('change_role')||'Изменить роль') + '</div>';
-  roles.forEach(function(r){
-    html += '<button class="btn btn-secondary" style="width:100%;margin-bottom:6px;" onclick="adminSetStaffRole(' + uid + ',' + r.id + ')">' + r.name + '</button>';
-  });
-  // remove from position
-  if (targetRole > 0 && targetRole < myRole) {
-    html += '<button class="btn" style="width:100%;margin-top:6px;background:#ff3b30;" onclick="adminSetStaffRole(' + uid + ',0)">' + (tBlock('staff_remove_role')||'Снять с должности') + '</button>';
-  }
-  panel.innerHTML = html;
-}
-
-function staffShowBalanceEditor(uid, current) {
-  var panel = document.getElementById('staff-action-panel');
-  if (!panel) return;
-  panel.innerHTML =
-    '<div class="section-title" style="font-size:15px;">' + (tBlock('change_balance')||'Изменить баланс') + '</div>' +
-    '<div class="form-group"><input class="form-input" type="number" id="staff-balance-input" value="' + current + '" step="0.01"></div>' +
-    '<div style="font-size:12px;opacity:.7;margin-bottom:8px;">' + (tBlock('balance_title')||'Баланс') + ' ' + (tBlock('now')||'сейчас') + ': <b>' + current + ' $</b></div>' +
-    '<button class="btn" onclick="adminSetStaffBalance(' + uid + ')">' + (tBlock('apply')||'Применить') + '</button>';
-}
-
-function staffShowBan(uid) {
-  var myRole = Number(userData.role || 0);
-  var s = window._currentStaff || {};
-  var targetRole = Number(s.role || 0);
-  var panel = document.getElementById('staff-action-panel');
-  if (!panel) return;
-  if (myRole < 4 || (targetRole >= myRole && myRole < 6)) {
-    panel.innerHTML = '<div class="empty" style="color:#ff3b30;">' + (tBlock('need_mod')||'У вас недостаточно прав для этой функции') + '</div>';
-    return;
-  }
-  panel.innerHTML =
-    '<div class="section-title" style="font-size:15px;">' + (tBlock('staff_block')||'Заблокировать') + '</div>' +
-    '<div class="form-group"><label class="form-label">' + (tBlock('ban_reason')||'Причина') + '</label>' +
-    '<input class="form-input" type="text" id="staff-ban-reason" placeholder="' + (tBlock('ban_reason')||'Причина') + '"></div>' +
-    '<div class="form-group"><label class="form-label">' + (tBlock('ban_days')||'Срок (дней, 0 = навсегда)') + '</label>' +
-    '<input class="form-input" type="number" id="staff-ban-days" value="0" min="0"></div>' +
-    '<button class="btn" style="background:#ff3b30;" onclick="staffDoBan(' + uid + ')">' + (tBlock('staff_block')||'Заблокировать') + '</button>';
-}
-
-async function staffDoBan(uid) {
-  var reason = ((document.getElementById('staff-ban-reason')||{}).value || '').trim();
-  var days = parseInt(((document.getElementById('staff-ban-days')||{}).value || '0'), 10) || 0;
-  if (!reason) { try { tg.showAlert(tBlock('ban_reason')||'Укажите причину'); } catch(e){} return; }
-  try {
-    await apiPost('/api/admin/user/ban', { user_id: uid, reason: reason, days: days });
-    try { tg.showAlert(tBlock('ok')||'Готово'); } catch(e){}
-    loadAdminStaff();
-  } catch (e) {
-    try { tg.showAlert(e.message || tBlock('error') || 'Ошибка'); } catch(e2){}
-  }
-}
-
 
 async function adminSetStaffRole(uid, role) {
  try {
@@ -27068,95 +26367,6 @@ Object.keys(X).forEach(function(l){if(!I18N[l])I18N[l]={};Object.assign(I18N[l],
 })();
 </script>
 
-
-<script>
-(function(){try{
-var X={
-ru:{analytics_rev:"Оборот и выручка",download_excel:"Скачать Excel",an_gross:"Валовая прибыль",an_operating:"Операционная прибыль (−20%)",an_net_usn:"Чистая прибыль (−15% УСН)"},
-en:{analytics_rev:"Turnover & revenue",download_excel:"Download Excel",an_gross:"Gross profit",an_operating:"Operating profit (−20%)",an_net_usn:"Net profit (−15% STS)"},
-uk:{analytics_rev:"Оборот і виручка",download_excel:"Завантажити Excel",an_gross:"Валовий прибуток",an_operating:"Операційний прибуток (−20%)",an_net_usn:"Чистий прибуток (−15% УСН)"},
-de:{analytics_rev:"Umsatz & Ertrag",download_excel:"Excel herunterladen",an_gross:"Bruttogewinn",an_operating:"Betriebsgewinn (−20%)",an_net_usn:"Nettogewinn (−15% STS)"},
-fr:{analytics_rev:"Chiffre d'affaires",download_excel:"Télécharger Excel",an_gross:"Bénéfice brut",an_operating:"Résultat opérationnel (−20%)",an_net_usn:"Bénéfice net (−15% STS)"},
-es:{analytics_rev:"Volumen e ingresos",download_excel:"Descargar Excel",an_gross:"Beneficio bruto",an_operating:"Beneficio operativo (−20%)",an_net_usn:"Beneficio neto (−15% STS)"},
-it:{analytics_rev:"Fatturato e ricavi",download_excel:"Scarica Excel",an_gross:"Utile lordo",an_operating:"Utile operativo (−20%)",an_net_usn:"Utile netto (−15% STS)"},
-pt:{analytics_rev:"Volume e receita",download_excel:"Baixar Excel",an_gross:"Lucro bruto",an_operating:"Lucro operacional (−20%)",an_net_usn:"Lucro líquido (−15% STS)"},
-"pt-BR":{analytics_rev:"Volume e receita",download_excel:"Baixar Excel",an_gross:"Lucro bruto",an_operating:"Lucro operacional (−20%)",an_net_usn:"Lucro líquido (−15% STS)"},
-tr:{analytics_rev:"Ciro ve gelir",download_excel:"Excel indir",an_gross:"Brüt kâr",an_operating:"Faaliyet kârı (−20%)",an_net_usn:"Net kâr (−15% STS)"},
-id:{analytics_rev:"Omzet & pendapatan",download_excel:"Unduh Excel",an_gross:"Laba kotor",an_operating:"Laba operasi (−20%)",an_net_usn:"Laba bersih (−15% STS)"},
-ar:{analytics_rev:"الدوران والإيرادات",download_excel:"تحميل Excel",an_gross:"الربح الإجمالي",an_operating:"الربح التشغيلي (−20%)",an_net_usn:"صافي الربح (−15%)"},
-zh:{analytics_rev:"营业额与收入",download_excel:"下载 Excel",an_gross:"毛利润",an_operating:"营业利润（−20%）",an_net_usn:"净利润（−15% STS）"},
-ja:{analytics_rev:"売上と収益",download_excel:"Excelをダウンロード",an_gross:"粗利益",an_operating:"営業利益（−20%）",an_net_usn:"純利益（−15% STS）"},
-ko:{analytics_rev:"매출 및 수익",download_excel:"Excel 다운로드",an_gross:"매출총이익",an_operating:"영업이익 (−20%)",an_net_usn:"순이익 (−15% STS)"}
-};
-if(typeof I18N==="object"){
- Object.keys(X).forEach(function(l){
-  if(!I18N[l]) I18N[l]={};
-  Object.assign(I18N[l], X[l]);
- });
-}
-}catch(e){}})();
-</script>
-
-
-<script>
-(function(){try{
-var P={ru:"За весь период",en:"All time",uk:"За весь період",de:"Gesamter Zeitraum",fr:"Toute la période",es:"Todo el período",it:"Tutto il periodo",pt:"Todo o período","pt-BR":"Todo o período",tr:"Tüm dönem",id:"Semua periode",ar:"كل الفترة",zh:"全部时间",ja:"全期間",ko:"전체 기간"};
-if(typeof I18N==="object"){Object.keys(P).forEach(function(l){if(!I18N[l])I18N[l]={};I18N[l].period_all=P[l];});}
-}catch(e){}})();
-</script>
-
-<script>
-(function(){try{
-var keys={
- an_rev_detail:{ru:"Пополнения и выводы",en:"Topups & withdrawals",uk:"Поповнення та виводи",de:"Aufladungen & Auszahlungen",fr:"Recharges et retraits",es:"Recargas y retiros",it:"Ricariche e prelievi",pt:"Recargas e saques","pt-BR":"Recargas e saques",tr:"Yüklemeler ve çekimler",id:"Top-up & penarikan",ar:"الإيداعات والسحوبات",zh:"充值与提现",ja:"入金と出金",ko:"충전 및 출금"},
- an_topups:{ru:"Пополнения",en:"Topups",uk:"Поповнення",de:"Aufladungen",fr:"Recharges",es:"Recargas",it:"Ricariche",pt:"Recargas","pt-BR":"Recargas",tr:"Yüklemeler",id:"Top-up",ar:"الإيداعات",zh:"充值",ja:"入金",ko:"충전"},
- an_withdrawals:{ru:"Выводы",en:"Withdrawals",uk:"Виводи",de:"Auszahlungen",fr:"Retraits",es:"Retiros",it:"Prelievi",pt:"Saques","pt-BR":"Saques",tr:"Çekimler",id:"Penarikan",ar:"السحوبات",zh:"提现",ja:"出金",ko:"출금"},
- an_net:{ru:"Итого",en:"Net",uk:"Разом",de:"Netto",fr:"Net",es:"Neto",it:"Netto",pt:"Líquido","pt-BR":"Líquido",tr:"Net",id:"Bersih",ar:"الصافي",zh:"合计",ja:"合計",ko:"합계"}
-};
-if(typeof I18N==="object"){
- Object.keys(keys).forEach(function(k){
-  var pack=keys[k];
-  Object.keys(pack).forEach(function(l){
-   if(!I18N[l]) I18N[l]={};
-   I18N[l][k]=pack[l];
-  });
- });
-}
-}catch(e){}})();
-</script>
-
-<script>
-(function(){try{
-var packs={
- an_reserve20:{ru:"Баланс 20% отчислений",en:"20% reserve balance",uk:"Баланс 20% відрахувань",de:"20%-Rücklagen",fr:"Solde réserve 20%",es:"Saldo reserva 20%",it:"Saldo riserva 20%",pt:"Saldo reserva 20%","pt-BR":"Saldo reserva 20%",tr:"%20 rezerv bakiyesi",id:"Saldo cadangan 20%",ar:"رصيد احتياطي 20%",zh:"20%储备余额",ja:"20%積立残高",ko:"20% 적립 잔액"},
- an_by_quarters:{ru:"По кварталам",en:"By quarters",uk:"По кварталах",de:"Nach Quartalen",fr:"Par trimestres",es:"Por trimestres",it:"Per trimestri",pt:"Por trimestres","pt-BR":"Por trimestres",tr:"Çeyreklere göre",id:"Per kuartal",ar:"حسب الأرباع",zh:"按季度",ja:"四半期別",ko:"분기별"},
- staff_show_all:{ru:"Все сотрудники",en:"All staff",uk:"Усі співробітники",de:"Alle Mitarbeiter",fr:"Tout le personnel",es:"Todo el personal",it:"Tutto lo staff",pt:"Todos os funcionários","pt-BR":"Todos os funcionários",tr:"Tüm personel",id:"Semua staf",ar:"كل الموظفين",zh:"全部员工",ja:"全スタッフ",ko:"전체 직원"},
- staff_add:{ru:"Добавить",en:"Add",uk:"Додати",de:"Hinzufügen",fr:"Ajouter",es:"Añadir",it:"Aggiungi",pt:"Adicionar","pt-BR":"Adicionar",tr:"Ekle",id:"Tambah",ar:"إضافة",zh:"添加",ja:"追加",ko:"추가"},
- staff_apps:{ru:"Заявки",en:"Applications",uk:"Заявки",de:"Anträge",fr:"Candidatures",es:"Solicitudes",it:"Candidature",pt:"Candidaturas","pt-BR":"Candidaturas",tr:"Başvurular",id:"Lamaran",ar:"الطلبات",zh:"申请",ja:"申請",ko:"신청"},
- staff_not_found:{ru:"Пользователь не найден",en:"User not found",uk:"Користувача не знайдено",de:"Benutzer nicht gefunden",fr:"Utilisateur introuvable",es:"Usuario no encontrado",it:"Utente non trovato",pt:"Utilizador não encontrado","pt-BR":"Usuário não encontrado",tr:"Kullanıcı bulunamadı",id:"Pengguna tidak ditemukan",ar:"المستخدم غير موجود",zh:"未找到用户",ja:"ユーザーが見つかりません",ko:"사용자를 찾을 수 없음"},
- staff_enter_id:{ru:"Введите числовой ID",en:"Enter numeric ID",uk:"Введіть числовий ID",de:"Numerische ID eingeben",fr:"Entrez un ID numérique",es:"Introduce un ID numérico",it:"Inserisci ID numerico",pt:"Introduza ID numérico","pt-BR":"Digite o ID numérico",tr:"Sayısal ID girin",id:"Masukkan ID angka",ar:"أدخل معرفًا رقميًا",zh:"输入数字ID",ja:"数字のIDを入力",ko:"숫자 ID 입력"},
- staff_block:{ru:"Заблокировать",en:"Block",uk:"Заблокувати",de:"Sperren",fr:"Bloquer",es:"Bloquear",it:"Blocca",pt:"Bloquear","pt-BR":"Bloquear",tr:"Engelle",id:"Blokir",ar:"حظر",zh:"封禁",ja:"ブロック",ko:"차단"},
- staff_remove_role:{ru:"Снять с должности",en:"Remove role",uk:"Зняти з посади",de:"Von Position entfernen",fr:"Retirer du poste",es:"Quitar del cargo",it:"Rimuovi dal ruolo",pt:"Remover do cargo","pt-BR":"Remover do cargo",tr:"Görevden al",id:"Lepas jabatan",ar:"إزالة من المنصب",zh:"解除职务",ja:"役職を解除",ko:"직위 해제"},
- staff_mandatory:{ru:"Обязательный сотрудник",en:"Mandatory staff",uk:"Обов'язковий співробітник",de:"Pflicht-Mitarbeiter",fr:"Employé obligatoire",es:"Empleado obligatorio",it:"Staff obbligatorio",pt:"Funcionário obrigatório","pt-BR":"Funcionário obrigatório",tr:"Zorunlu personel",id:"Staf wajib",ar:"موظف إلزامي",zh:"固定员工",ja:"必須スタッフ",ko:"필수 직원"},
- staff_mandatory_lock:{ru:"Роль обязательного сотрудника нельзя изменить",en:"Cannot change mandatory staff role",uk:"Роль обов'язкового співробітника не можна змінити",de:"Pflicht-Rolle kann nicht geändert werden",fr:"Impossible de modifier le rôle obligatoire",es:"No se puede cambiar el rol obligatorio",it:"Impossibile modificare il ruolo obbligatorio",pt:"Não é possível alterar a função obrigatória","pt-BR":"Não é possível alterar a função obrigatória",tr:"Zorunlu personel rolü değiştirilemez",id:"Peran staf wajib tidak dapat diubah",ar:"لا يمكن تغيير دور الموظف الإلزامي",zh:"无法更改固定员工角色",ja:"必須スタッフの役割は変更できません",ko:"필수 직원 역할은 변경할 수 없음"},
- ban_reason:{ru:"Причина",en:"Reason",uk:"Причина",de:"Grund",fr:"Raison",es:"Motivo",it:"Motivo",pt:"Motivo","pt-BR":"Motivo",tr:"Sebep",id:"Alasan",ar:"السبب",zh:"原因",ja:"理由",ko:"사유"},
- ban_days:{ru:"Срок (дней, 0 = навсегда)",en:"Duration (days, 0 = forever)",uk:"Термін (днів, 0 = назавжди)",de:"Dauer (Tage, 0 = für immer)",fr:"Durée (jours, 0 = pour toujours)",es:"Duración (días, 0 = para siempre)",it:"Durata (giorni, 0 = per sempre)",pt:"Duração (dias, 0 = para sempre)","pt-BR":"Duração (dias, 0 = para sempre)",tr:"Süre (gün, 0 = sonsuz)",id:"Durasi (hari, 0 = selamanya)",ar:"المدة (أيام، 0 = إلى الأبد)",zh:"期限（天，0=永久）",ja:"期間（日、0=無期限）",ko:"기간(일, 0=영구)"},
- need_mod:{ru:"У вас недостаточно прав для этой функции",en:"Insufficient permissions for this action",uk:"Недостатньо прав для цієї функції",de:"Unzureichende Rechte für diese Funktion",fr:"Droits insuffisants pour cette fonction",es:"Permisos insuficientes para esta función",it:"Permessi insufficienti per questa funzione",pt:"Permissões insuficientes para esta função","pt-BR":"Permissões insuficientes para esta função",tr:"Bu işlem için yetkiniz yok",id:"Izin tidak cukup untuk fungsi ini",ar:"صلاحيات غير كافية لهذه الوظيفة",zh:"权限不足，无法执行此操作",ja:"この機能の権限が不足しています",ko:"이 기능에 대한 권한이 부족합니다"},
- apply:{ru:"Применить",en:"Apply",uk:"Застосувати",de:"Anwenden",fr:"Appliquer",es:"Aplicar",it:"Applica",pt:"Aplicar","pt-BR":"Aplicar",tr:"Uygula",id:"Terapkan",ar:"تطبيق",zh:"应用",ja:"適用",ko:"적용"},
- now:{ru:"сейчас",en:"now",uk:"зараз",de:"jetzt",fr:"maintenant",es:"ahora",it:"ora",pt:"agora","pt-BR":"agora",tr:"şimdi",id:"sekarang",ar:"الآن",zh:"现在",ja:"現在",ko:"지금"},
- search:{ru:"Поиск",en:"Search",uk:"Пошук",de:"Suche",fr:"Recherche",es:"Buscar",it:"Cerca",pt:"Pesquisar","pt-BR":"Pesquisar",tr:"Ara",id:"Cari",ar:"بحث",zh:"搜索",ja:"検索",ko:"검색"}
-};
-if(typeof I18N==="object"){
- Object.keys(packs).forEach(function(k){
-  var pack=packs[k];
-  Object.keys(pack).forEach(function(l){
-   if(!I18N[l]) I18N[l]={};
-   I18N[l][k]=pack[l];
-  });
- });
-}
-}catch(e){}})();
-</script>
 </body>
 <script>
 (function(){try{var M={"ru":"Минимум 0.1$","en":"Minimum 0.1$","de":"Mindestens 0,1$","fr":"Minimum 0,1$","es":"Mínimo 0,1$","zh":"最低 0.1$","uk":"Мінімум 0,1$","it":"Minimo 0,1$","pt":"Mínimo 0,1$","pt-BR":"Mínimo 0,1$","tr":"Minimum 0,1$","id":"Minimum 0,1$","ar":"الحد الأدنى 0.1$","ja":"最小 0.1$","ko":"최소 0.1$"};if(typeof I18N==='object'){Object.keys(M).forEach(function(k){if(!I18N[k])I18N[k]={};I18N[k].min_01=M[k];});}if(typeof applyI18n==='function'){try{applyI18n();}catch(e1){}}}catch(e){}})();
